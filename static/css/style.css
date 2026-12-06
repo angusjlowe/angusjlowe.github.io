@@ -20,8 +20,8 @@
   --sage-pale:  #cbd7cf;   /* underlines, hairlines */
 
   /* Type */
-  --font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-body);
 }
 
 html {
@@ -61,17 +61,16 @@ h1 {
   padding-bottom: 0;
 }
 
-/* Section labels: small, tracked-out caps on a hairline. */
+/* Section headings: natural title case in the shared heading face. */
 h2 {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-faint);
-  margin: 0 0 1.1em;
-  padding-bottom: 0.5em;
-  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #000;
+  margin: 0 0 0.5em;
+  padding-bottom: 0;
 }
 
 h3 {
@@ -258,7 +257,7 @@ hr {
 }
 
 .identity-name {
-  font-family: var(--font-display);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
   font-size: 1.35rem;
   font-weight: 500;
   color: var(--ink);
@@ -306,7 +305,8 @@ hr {
    ------------------------------------------------------------ */
 
 .prose {
-  max-width: 36em;
+  /* Follow the same grid width as the navigation divider. */
+  max-width: 100%;
 }
 
 /*.lede a {
@@ -424,10 +424,6 @@ hr {
   outline: 2px solid var(--sage-deep);
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-.talks-table tbody tr + tr {
-  border-top: 1px solid var(--rule);
 }
 
 .talks-table th,
@@ -635,7 +631,6 @@ hr {
   margin-top: 3rem;
   padding-top: 1.25rem;
   padding-bottom: 3.5rem;
-  border-top: 1px solid var(--rule);
   font-size: 0.6rem;
   line-height: 1.7;
   color: var(--ink-faint);
@@ -681,7 +676,7 @@ a.nav-current:hover {
 }
 
 /* References & footnotes, generated from Markdown [^name] markers.
-   Headed by the same small-caps label as the index sections. */
+   Headed by the same font as the index sections. */
 .post .footnotes {
   margin-top: 3rem;
   font-size: 0.9rem;
@@ -691,14 +686,14 @@ a.nav-current:hover {
 .post .footnotes::before {
   content: "References & Footnotes";
   display: block;
+  font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-faint);
-  margin-bottom: 1.1em;
-  padding-bottom: 0.5em;
-  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #000;
+  margin-bottom: 0.5em;
+  padding-bottom: 0;
 }
 
 .post .footnotes > hr {
