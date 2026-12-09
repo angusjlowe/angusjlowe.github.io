@@ -4,11 +4,54 @@
    All original selectors are preserved; new ones are additive.
    ============================================================ */
 
+/* Locally hosted TeX Gyre Heros; licensing is in fonts/tex-gyre-heros. */
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../fonts/tex-gyre-heros/texgyreheros-regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../fonts/tex-gyre-heros/texgyreheros-italic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../fonts/tex-gyre-heros/texgyreheros-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TeX Gyre Heros";
+  src: url("../fonts/tex-gyre-heros/texgyreheros-bolditalic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Bagnard by Sebastien Sanfilippo; see fonts/bagnard/OFL.txt. */
+@font-face {
+  font-family: "Bagnard";
+  src: url("../fonts/bagnard/Bagnard.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* Ink */
   --ink:        #14161a;   /* body text */
   --ink-soft:   #4a4f57;   /* secondary text */
   --ink-faint:  #8a8f97;   /* venues, dates */
+  --midnight:   #1e3153;   /* name and subsection headings */
 
   /* Ground */
   --paper:      #fbfaf8;
@@ -20,7 +63,7 @@
   --sage-pale:  #cbd7cf;   /* underlines, hairlines */
 
   /* Type */
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-body: "TeX Gyre Heros", Helvetica, Arial, sans-serif;
   --font-display: var(--font-body);
 }
 
@@ -32,7 +75,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.65;
   color: var(--ink);
@@ -52,7 +95,7 @@ p {
 
 h1 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 2.1rem;
   line-height: 1.15;
   letter-spacing: 0.005em;
@@ -61,21 +104,24 @@ h1 {
   padding-bottom: 0;
 }
 
+h2, h3, h4, h5, h6 {
+  color: var(--midnight);
+}
+
 /* Section headings: natural title case in the shared heading face. */
 h2 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.125rem;
+  font-weight: 700;
+  font-size: 1.2rem;
   text-transform: none;
   letter-spacing: normal;
-  color: #000;
   margin: 0 0 0.5em;
   padding-bottom: 0;
 }
 
 h3 {
   font-family: var(--font-body);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.01em;
   margin: 0 0 0.6em;
@@ -208,7 +254,7 @@ a.nav-item:hover {
 .nav-current {
   display: inline-block;
   line-height: 1.65;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--sage-deep);
   position: relative;
 }
@@ -256,11 +302,21 @@ hr {
   color: var(--ink-soft);
 }
 
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p:last-child {
+    text-align: right;
+}
+
 .identity-name {
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
-  font-weight: 500;
-  color: var(--ink);
+  font-family: "Bagnard", Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--midnight);
   line-height: 1.2;
   display: block;
   margin-bottom: 0.1em;
@@ -275,7 +331,7 @@ hr {
 }
 
 .identity-label {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -349,7 +405,7 @@ hr {
 }*/
 
 .entry-title {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.003em;
 }
@@ -466,13 +522,13 @@ hr {
 
 .talk-status {
   color: var(--sage-deep);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .talk-title {
   display: inline;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -636,6 +692,10 @@ hr {
   color: var(--ink-faint);
 }
 
+.page-footer--ruled {
+  border-top: 1px solid var(--rule);
+}
+
 .page-footer p {
   margin-bottom: 0.4em;
   max-width: 36em;
@@ -659,17 +719,18 @@ a.nav-current:hover {
 
 .post h1 {
   margin-bottom: 0.9em;
+  color: var(--midnight);
 }
 
 /* Article section headings: set in the display face, not as labels. */
 .post h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 1.4rem;
   line-height: 1.25;
   text-transform: none;
   letter-spacing: 0.005em;
-  color: var(--ink);
+  color: var(--midnight);
   margin: 2.25rem 0 0.6em;
   padding-bottom: 0;
   border-bottom: 0;
@@ -687,11 +748,11 @@ a.nav-current:hover {
   content: "References & Footnotes";
   display: block;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 1.125rem;
   text-transform: none;
   letter-spacing: normal;
-  color: #000;
+  color: var(--midnight);
   margin-bottom: 0.5em;
   padding-bottom: 0;
 }
